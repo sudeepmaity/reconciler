@@ -63,7 +63,11 @@ async function main() {
   console.log(`Wrote ${out} (${rows.length} rows)`);
 }
 
-main().catch((e) => {
-  console.error(e.message);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((e) => {
+    console.error(e.message);
+    process.exit(1);
+  });
+}
+
+module.exports = { parseBlocks };

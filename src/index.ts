@@ -7,7 +7,7 @@ const FILE_IDS = [
 ];
 
 // Compare in integer cents to avoid floating-point error.
-const toCents = (s: string): number => Math.round(parseFloat(s) * 100);
+export const toCents = (s: string): number => Math.round(parseFloat(s) * 100);
 
 async function reconcile(fileId: string): Promise<void> {
   const { log, data, flush } = createRunLogger(fileId);
@@ -37,4 +37,4 @@ async function main(): Promise<void> {
   }
 }
 
-main();
+if (require.main === module) main();

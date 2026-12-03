@@ -5,6 +5,7 @@
   "scripts": {
     "build": "tsc",
     "start": "tsc && node dist/index.js",
+    "test": "tsc && node --test tests/reconciler.test.js",
     "excel": "node scripts/log-to-excel.js"
   },
   "devDependencies": {
